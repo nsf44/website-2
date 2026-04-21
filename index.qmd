@@ -1,0 +1,43 @@
+---
+title: "Billboard Graphic"
+execute:
+    echo: false 
+---
+
+```{r}
+suppressPackageStartupMessages(library(tidyverse))
+```
+
+```{r}
+
+billboard_long <- billboard %>%
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank",
+    values_drop_na = TRUE
+  ) %>%
+  mutate(
+    week = parse_number(week)
+  )
+
+ggplot(billboard_long, aes(x = week, y = rank, group = track, color = artist)) +
+  geom_line(alpha = 0.35, linewidth = 0.7) +
+  scale_y_reverse(expand = expansion(mult = 0.05)) +
+  scale_x_continuous(breaks = seq(0, 75, by = 5)) +
+  labs(
+    title = "Billboard Hot 100 Chart Trajectories",
+    subtitle = "Each line shows a song’s movement across weekly rankings",
+    x = "Week on Chart",
+    y = "Rank (1 is best)",
+    color = "Artist"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(face = "bold"),
+    legend.position = "none",
+    panel.grid.minor = element_blank()
+  )
+
+
+```
