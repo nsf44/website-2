@@ -2,4 +2,8 @@
 title: "About"
 ---
 
-About this site
+##About me
+
+My name is **Noelle Foster**, and I graduated from *Mount Holyoke College* and *Rensselaer Polytechnic Institute.*
+
+[Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info)
