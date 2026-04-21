@@ -136,7 +136,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>About this site</p>
+<p>##About me</p>
+<p>My name is <strong>Noelle Foster</strong>, and I graduated from <em>Mount Holyoke College</em> and <em>Rensselaer Polytechnic Institute.</em></p>
+<p><a href="https://bootcamp.davidkane.info">Kane’s Free Data Science Bootcamp</a></p>
 
 
 
@@ -214,7 +216,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/nsf44\.github\.io\/website-2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
